@@ -1,0 +1,85 @@
+2026-12-03 12:56:35,245 P566 INFO FuxiCTR version: 2.3.10
+2026-12-03 12:56:35,245 P566 INFO Params: {
+    "accumulation_steps": "1",
+    "attention_dropout": "0.1",
+    "attention_hidden_activations": "ReLU",
+    "attention_hidden_units": "[512, 256]",
+    "attention_output_activation": "None",
+    "batch_norm": "True",
+    "batch_size": "8192",
+    "data_format": "parquet",
+    "data_root": "./data/",
+    "dataset_id": "MicroLens_1M_x2",
+    "debug_mode": "False",
+    "din_use_softmax": "True",
+    "dnn_activations": "ReLU",
+    "dnn_hidden_units": "[1024, 512, 256]",
+    "early_stop_patience": "2",
+    "embedding_dim": "64",
+    "embedding_regularizer": "1e-06",
+    "epochs": "5",
+    "eval_steps": "None",
+    "feature_cols": "[{'active': True, 'dtype': 'int', 'name': 'user_id', 'type': 'meta'}, {'active': True, 'dtype': 'int', 'name': 'hist_seq', 'type': 'meta'}, {'active': True, 'dtype': 'int', 'name': 'likes_level', 'type': 'categorical', 'vocab_size': 11}, {'active': True, 'dtype': 'int', 'name': 'views_level', 'type': 'categorical', 'vocab_size': 11}, {'active': True, 'dtype': 'int', 'name': 'item_id', 'source': 'item', 'type': 'categorical', 'vocab_size': 91718}, {'active': True, 'dtype': 'int', 'max_len': 5, 'name': 'item_tags', 'source': 'item', 'type': 'sequence', 'vocab_size': 11740}, {'active': True, 'dtype': 'float', 'name': 'item_emb_d128', 'pretrain_dim': 128, 'source': 'item', 'type': 'embedding'}]",
+    "feature_config": "None",
+    "feature_specs": "None",
+    "gpu": "0",
+    "group_id": "user_id",
+    "item_info": "./data/MicroLens_1M_x2/item_info_t1.parquet",
+    "label_col": "{'dtype': 'float', 'name': 'label'}",
+    "learning_rate": "0.001",
+    "loss": "binary_crossentropy",
+    "max_len": "64",
+    "metrics": "['AUC', 'logloss']",
+    "model": "DIN_DCN",
+    "model_id": "DIN_DCN_MicroLens_1M_x2_001_282283a2",
+    "model_root": "./checkpoints/",
+    "monitor": "AUC",
+    "monitor_mode": "max",
+    "net_dropout": "0.1",
+    "net_regularizer": "0",
+    "num_cross_layers": "3",
+    "num_workers": "3",
+    "optimizer": "adam",
+    "pickle_feature_encoder": "True",
+    "rebuild_dataset": "False",
+    "save_best_only": "True",
+    "seed": "20242025",
+    "shuffle": "True",
+    "task": "binary_classification",
+    "test_data": "./data/MicroLens_1M_x2/test_unlabeled.parquet",
+    "train_data": "./data/MicroLens_1M_x2/train.parquet",
+    "use_features": "None",
+    "valid_data": "./data/MicroLens_1M_x2/valid.parquet",
+    "verbose": "1"
+}
+2026-12-03 12:56:35,247 P566 INFO Set up feature processor...
+2026-12-03 12:56:35,247 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'name': 'user_id', 'type': 'meta'}
+2026-12-03 12:56:35,247 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'name': 'hist_seq', 'type': 'meta'}
+2026-12-03 12:56:35,247 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'name': 'likes_level', 'type': 'categorical', 'vocab_size': 11}
+2026-12-03 12:56:35,247 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'name': 'views_level', 'type': 'categorical', 'vocab_size': 11}
+2026-12-03 12:56:35,248 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'name': 'item_id', 'source': 'item', 'type': 'categorical', 'vocab_size': 91718}
+2026-12-03 12:56:35,279 P566 INFO Processing column: {'active': True, 'dtype': 'int', 'max_len': 5, 'name': 'item_tags', 'source': 'item', 'type': 'sequence', 'vocab_size': 11740}
+2026-12-03 12:56:35,283 P566 INFO Processing column: {'active': True, 'dtype': 'float', 'name': 'item_emb_d128', 'pretrain_dim': 128, 'source': 'item', 'type': 'embedding'}
+2026-12-03 12:56:35,283 P566 INFO Set column index...
+2026-12-03 12:56:35,283 P566 INFO Save feature_map to json: ./data/MicroLens_1M_x2/feature_map.json
+2026-12-03 12:56:35,283 P566 INFO Pickle feature_encode: ./data/MicroLens_1M_x2/feature_processor.pkl
+2026-12-03 12:56:35,288 P566 INFO Save feature_vocab to json: ./data/MicroLens_1M_x2/feature_vocab.json
+2026-12-03 12:56:35,365 P566 INFO Setting up feature processor done.
+2026-12-03 12:56:35,365 P566 INFO Load feature_map from json: ./data/MicroLens_1M_x2/feature_map.json
+2026-12-03 12:56:35,365 P566 INFO Set column index...
+2026-12-03 12:56:35,365 P566 INFO Feature specs: {
+    "hist_seq": "{'type': 'meta'}",
+    "item_emb_d128": "{'source': 'item', 'type': 'embedding', 'pretrain_dim': 128}",
+    "item_id": "{'source': 'item', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 91718}",
+    "item_tags": "{'source': 'item', 'type': 'sequence', 'feature_encoder': 'layers.MaskedAveragePooling()', 'padding_idx': 0, 'max_len': 5, 'vocab_size': 11740}",
+    "likes_level": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 11}",
+    "user_id": "{'type': 'meta'}",
+    "views_level": "{'source': '', 'type': 'categorical', 'padding_idx': 0, 'vocab_size': 11}"
+}
+2026-12-03 12:56:37,062 P566 INFO Total number of parameters: 9129986.
+2026-12-03 12:56:37,099 P566 INFO Test scoring...
+2026-12-03 12:56:37,099 P566 INFO Loading datasets...
+2026-12-03 12:56:39,173 P566 INFO Test samples: total/343025, blocks/1
+2026-12-03 12:56:39,173 P566 INFO Loading test data done.
+2026-12-03 12:56:55,246 P566 INFO Writing results...
+2026-12-03 12:56:56,866 P566 INFO All done.

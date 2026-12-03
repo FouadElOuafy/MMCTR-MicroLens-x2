@@ -1,0 +1,5 @@
+Modèle,Meilleur AUC validation,Logloss
+Baseline DIN,0.760411,0.427725
+Tâche 1 (embeddings PCA),0.759932,0.429366
+Tâche 2 (DIN+DCNv2),0.76086,0.42825
+Tâche 1+2,0.760725,0.428228
