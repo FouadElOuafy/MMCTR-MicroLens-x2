@@ -43,7 +43,6 @@ La version x1 contenait une **fuite d'étiquettes** (un lien entre `views_level`
 | `item_info.parquet` | 91 718 | Informations et embeddings fournis (`item_emb_d128`) |
 | `item_raw_feature.parquet` | 91 717 | Embeddings bruts : texte BERT (768 dim.) et image CLIP-RN50 (1024 dim.) |
 
-> ⚠️ Les scores de la version x1 (par exemple 0,8655 pour la baseline officielle) ne sont **pas comparables** aux nôtres.
 
 ---
 
@@ -190,7 +189,7 @@ Le notebook `notebook.ipynb` contient toutes les cellules exécutées.
 
 ---
 
-## 🙏 9. Références
+##  9. Références
 
 - [Code officiel du challenge (reczoo)](https://github.com/reczoo/WWW2025_MMCTR_Challenge)
 - [Page du challenge EReL@MIR](https://erel-mir.github.io/challenge/mmctr-track2/)
