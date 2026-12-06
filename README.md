@@ -53,11 +53,10 @@ flowchart LR
     A[Texte BERT 768] --> C[Standardisation + concaténation 1792]
     B[Image CLIP 1024] --> C
     C --> D[PCA vers 128 dimensions]
-    D --> E[Embeddings Tâche 1(Embeddings fournis 128)] --> G[Modèle CTR]
-    E --> G
+    D --> E["Embeddings Tâche 1 (Embeddings fournis 128)"]
+    E --> G[Modèle CTR]
     G --> H[Probabilité de clic]
 ```
-
 ### 🔹 Baseline : DIN
 **Deep Interest Network** : un mécanisme d'attention regarde l'historique de l'utilisateur et donne plus de poids aux vidéos proches de la vidéo candidate, puis un MLP calcule la probabilité de clic.
 Embeddings : ceux fournis (`item_emb_d128`).
