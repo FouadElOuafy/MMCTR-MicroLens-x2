@@ -53,8 +53,8 @@ flowchart LR
     A[Texte BERT 768] --> C[Standardisation + concaténation 1792]
     B[Image CLIP 1024] --> C
     C --> D[PCA vers 128 dimensions]
-    D --> E[Embeddings Tâche 1]
-    F[Embeddings fournis 128] --> G[Modèle CTR]
+    D --> E[Embeddings Tâche 1(Embeddings fournis 128)]
+    --> G[Modèle CTR]
     E --> G
     G --> H[Probabilité de clic]
 ```
