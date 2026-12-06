@@ -125,7 +125,7 @@ L'arrêt anticipé surveille l'AUC de validation et conserve le **meilleur modè
 
 ---
 
-## 💡 6. Analyse et conclusions
+##  6. Analyse et conclusions
 
 1. **Les quatre modèles sont très proches** : moins de 0,001 d'AUC d'écart. Une telle différence est du même ordre que la variation entre deux entraînements avec des graines différentes. Nous n'avons entraîné qu'**une seule fois** chaque modèle, nous ne pouvons donc pas affirmer qu'un modèle est réellement meilleur.
 2. **Le DCNv2 apporte un gain minime** (+0,0004 AUC) et un logloss légèrement moins bon : pas d'amélioration significative.
@@ -163,7 +163,7 @@ MMCTR-MicroLens-x2/
 
 ---
 
-## 🚀 8. Reproduire les résultats
+##  8. Reproduire les résultats
 
 1. Ouvrir un notebook **Kaggle** avec **GPU T4** et **Internet** activés.
 2. Cloner le code officiel et télécharger le dataset :
