@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 MultiModal CTR Challenge : MicroLens_1M_x2
+#  MultiModal CTR Challenge : MicroLens_1M_x2
 
 **Prédire si un utilisateur va cliquer sur une vidéo, en combinant son historique et le contenu (texte + image) des vidéos.**
 
@@ -57,26 +57,26 @@ flowchart LR
     E --> G[Modèle CTR]
     G --> H[Probabilité de clic]
 ```
-### 🔹 Baseline : DIN
+###  Baseline : DIN
 **Deep Interest Network** : un mécanisme d'attention regarde l'historique de l'utilisateur et donne plus de poids aux vidéos proches de la vidéo candidate, puis un MLP calcule la probabilité de clic.
 Embeddings : ceux fournis (`item_emb_d128`).
 
-### 🔹 Tâche 1 : nouveaux embeddings
+###  Tâche 1 : nouveaux embeddings
 1. Standardisation (z-score) des embeddings texte BERT et image CLIP.
 2. Concaténation : 768 + 1024 = **1792 dimensions**.
 3. **PCA** vers **128 dimensions**.
 4. Mise à l'échelle pour avoir le même écart-type que les embeddings d'origine (≈ 0,2909), afin que la comparaison soit équitable.
 5. Même modèle DIN, seul le fichier d'embeddings change (`item_info_t1.parquet`).
 
-### 🔹 Tâche 2 : DIN + DCNv2
+### Tâche 2 : DIN + DCNv2
 Le fichier `src/DIN_DCN.py` ajoute au DIN un **réseau croisé DCNv2** (3 couches) **en parallèle** du MLP. Les deux sorties sont concaténées puis envoyées dans une couche linéaire finale. Le réseau croisé capture explicitement les interactions entre variables. Embeddings : ceux fournis.
 
-### 🔹 Tâche 1 + 2 : cascade
+###  Tâche 1 + 2 : cascade
 Les embeddings PCA de la Tâche 1 sont utilisés avec le modèle DIN + DCNv2 de la Tâche 2. Les deux modèles sont **conçus et entraînés séparément**, comme le demande le règlement.
 
 ---
 
-## ⚙️ 4. Paramètres d'entraînement
+##  4. Paramètres d'entraînement
 
 | Paramètre | Valeur |
 |---|---|
@@ -100,7 +100,7 @@ L'arrêt anticipé surveille l'AUC de validation et conserve le **meilleur modè
 
 ---
 
-## 📊 5. Résultats (AUC de validation, meilleure époque)
+## 5. Résultats (AUC de validation, meilleure époque)
 
 | Modèle | Meilleure époque | AUC validation | Logloss |
 |:--|:--:|:--:|:--:|
@@ -133,7 +133,7 @@ L'arrêt anticipé surveille l'AUC de validation et conserve le **meilleur modè
 4. **Le surapprentissage est le vrai facteur limitant** : l'AUC atteint son maximum à l'époque 3 ou 4, puis chute (jusqu'à 0,73 pour le DCN). La régularisation compte davantage que la complexité du modèle.
 5. Les configurations d'époques diffèrent entre expériences (voir section 4), mais le meilleur modèle est toujours à l'époque 3 ou 4, donc cette différence ne change pas la conclusion.
 
-### 🔭 Pistes d'amélioration
+###  Pistes d'amélioration
 - Plus de régularisation : dropout plus fort, learning rate plus bas, weight decay.
 - Apprendre la projection vers 128 dimensions avec les données d'interaction (autoencodeur, MLP supervisé) plutôt qu'une PCA.
 - Répéter chaque expérience avec plusieurs graines pour mesurer la variance.
@@ -144,7 +144,7 @@ L'arrêt anticipé surveille l'AUC de validation et conserve le **meilleur modè
 
 ---
 
-## 📁 7. Contenu du dépôt
+##  7. Contenu du dépôt
 
 ```
 MMCTR-MicroLens-x2/
